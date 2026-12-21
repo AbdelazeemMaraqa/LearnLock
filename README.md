@@ -2,6 +2,8 @@
 
 <h1 align="center">LearnLock</h1>
 
+<p align="center"><b>English</b> · <a href="README.ar.md">العربية</a></p>
+
 A daily, focused learning session with an AI tutor, for macOS, Windows and Linux.
 
 Each day you get one topic from your roadmap: a short **lesson**, an optional hands-on **practice** exercise, a quick **quiz**, and a tutor you can ask questions at any time. While the session runs, LearnLock takes over the screen so you actually focus. You choose how strict that is.
