@@ -1,0 +1,2484 @@
+{
+  "id": "bundled-backend",
+  "title": "Senior Backend / Backend Team Lead roadmap",
+  "source": "Backend roadmap (expanded into 30-minute sessions)",
+  "context": "Backend engineering track (PHP/Laravel, SQL, Redis, OpenSearch, queues, distributed systems, Docker/Kubernetes, team leadership). Prefer examples from a Laravel LMS: courses, enrollments, orders, payments, catalog search, queue jobs. Use PHP/Laravel for code unless the topic needs SQL, YAML, Dockerfile, etc.",
+  "generatedAt": "2026-12-21T07:56:04.081Z",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "PHP + Laravel internals & backend performance"
+    },
+    {
+      "phase": 2,
+      "name": "SQL, MySQL/PostgreSQL & concurrency"
+    },
+    {
+      "phase": 3,
+      "name": "Algorithms + PHP problem solving intensive"
+    },
+    {
+      "phase": 4,
+      "name": "Redis, caching & asynchronous processing"
+    },
+    {
+      "phase": 5,
+      "name": "OpenSearch/Elasticsearch + Solr/Couchbase"
+    },
+    {
+      "phase": 6,
+      "name": "Microservices + distributed systems"
+    },
+    {
+      "phase": 7,
+      "name": "System design fundamentals"
+    },
+    {
+      "phase": 8,
+      "name": "Docker + Kubernetes + CI/CD"
+    },
+    {
+      "phase": 9,
+      "name": "Architecture + REST APIs + security + testing"
+    },
+    {
+      "phase": 10,
+      "name": "Backend Team Lead: engineering judgment & leadership"
+    },
+    {
+      "phase": 11,
+      "name": "Full Senior Backend interview simulation"
+    },
+    {
+      "phase": 12,
+      "name": "Final assessment + interview readiness"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "S001",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "PHP OOP refresher: interfaces vs abstract classes",
+      "objectives": [
+        "when to use each",
+        "contracts vs partial implementation",
+        "Laravel examples (Contracts)"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S002",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Traits, composition vs inheritance",
+      "objectives": [
+        "trait conflict resolution",
+        "why composition scales better",
+        "refactor an inheritance tree"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S003",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Exceptions, strict_types and enums",
+      "objectives": [
+        "exception hierarchy design",
+        "declare(strict_types=1) behavior",
+        "backed enums in Eloquent casts"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S004",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Closures, callables and generators",
+      "objectives": [
+        "Closure::bind, static closures",
+        "yield and memory",
+        "lazy collections/cursor()"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S005",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Practice: build a tiny DI container in PHP",
+      "objectives": [
+        "bind/singleton/make with reflection auto-wiring"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S006",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Composer & PSR-4 autoloading",
+      "objectives": [
+        "how the classmap/PSR-4 resolution works",
+        "optimize-autoloader",
+        "why it matters in prod"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S007",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "PHP-FPM and OPcache in practice",
+      "objectives": [
+        "process model, pm.max_children sizing",
+        "OPcache/preload",
+        "share-nothing request model"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S008",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Laravel request lifecycle end-to-end",
+      "objectives": [
+        "public/index.php → Kernel → middleware → router → controller → response",
+        "terminate middleware"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S009",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Service container: binding & resolution",
+      "objectives": [
+        "bind vs singleton vs scoped",
+        "auto-wiring via reflection",
+        "contextual binding"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S010",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Practice: N+1 reproduction & fix",
+      "objectives": [
+        "write queries that cause N+1, then fix with eager loading (SQLite)"
+      ],
+      "type": "practice",
+      "practiceKind": "sql",
+      "spacedReview": true
+    },
+    {
+      "id": "S011",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Service providers & facades under the hood",
+      "objectives": [
+        "register vs boot",
+        "deferred providers",
+        "facade __callStatic → container"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S012",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Middleware & routing internals",
+      "objectives": [
+        "pipeline pattern",
+        "route model binding",
+        "route caching"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S013",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Eloquent relationships & eager/lazy loading",
+      "objectives": [
+        "with/load/loadMissing",
+        "hasManyThrough",
+        "what SQL each produces"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S014",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "N+1 detection and fixing",
+      "objectives": [
+        "preventLazyLoading",
+        "Debugbar/Telescope",
+        "N+1 vs one expensive query"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S015",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Practice: refactor a fat controller into a use-case",
+      "objectives": [
+        "extract service, inject dependencies, write a unit test"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S016",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Algorithms: hash maps & two-sum",
+      "objectives": [
+        "O(n²) vs O(n) using a hash map",
+        "complexity explanation",
+        "PHP arrays as hash maps"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S017",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Eloquent performance: select columns, scopes, chunking",
+      "objectives": [
+        "select(), chunkById vs chunk, cursor",
+        "memory profile"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S018",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Transactions in Laravel",
+      "objectives": [
+        "DB::transaction, retries on deadlock, afterCommit",
+        "where the boundary should live"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S019",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Queues & jobs: why async changes failure",
+      "objectives": [
+        "retries, tries/backoff, timeouts, failed_jobs",
+        "at-least-once semantics"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S020",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Practice: 1.5 s endpoint investigation note",
+      "objectives": [
+        "write a structured investigation report with evidence"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S021",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Algorithms: sliding window",
+      "objectives": [
+        "fixed vs variable window",
+        "max sum subarray",
+        "longest substring pattern"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S022",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Testing: unit vs feature/integration",
+      "objectives": [
+        "testable boundaries",
+        "mocks vs fakes (Queue::fake, Http::fake)",
+        "what NOT to mock"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S023",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Performance diagnosis method",
+      "objectives": [
+        "measure first: latency breakdown, APM, slow query log",
+        "hypothesis → evidence → fix"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S024",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Interview drill: lifecycle, container, N+1, transactions",
+      "objectives": [
+        "answer the 4 roadmap interview questions verbally in 2 minutes each"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S025",
+      "phase": 1,
+      "phaseName": "PHP + Laravel internals & backend performance",
+      "title": "Practice: two-sum & sliding window in PHP",
+      "objectives": [
+        "timed solutions with complexity analysis"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S026",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Relational modeling & normalization",
+      "objectives": [
+        "1NF–3NF with examples",
+        "when to denormalize",
+        "LMS schema example"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S027",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Constraints & foreign keys as invariants",
+      "objectives": [
+        "unique, check, FK actions",
+        "why DB constraints beat app checks"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S028",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "B-tree indexes from zero",
+      "objectives": [
+        "how a B-tree lookup works",
+        "why indexes speed reads and slow writes"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S029",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Composite & covering indexes",
+      "objectives": [
+        "leftmost prefix rule",
+        "column order",
+        "covering index / index-only scan"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S030",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Practice: final-seat reservation",
+      "objectives": [
+        "implement with transaction + row lock and with conditional UPDATE (SQLite/PHP)"
+      ],
+      "type": "practice",
+      "practiceKind": "sql",
+      "spacedReview": true
+    },
+    {
+      "id": "S031",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Selectivity, cardinality & when indexes hurt",
+      "objectives": [
+        "low-selectivity columns",
+        "write amplification",
+        "optimizer choosing full scan"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S032",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Reading EXPLAIN plans",
+      "objectives": [
+        "type/key/rows/Extra in MySQL",
+        "EXPLAIN ANALYZE in Postgres",
+        "filesort/temporary"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S033",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Joins, sorting & aggregation performance",
+      "objectives": [
+        "nested loop vs hash join",
+        "ORDER BY with index",
+        "GROUP BY costs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S034",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "ACID from zero",
+      "objectives": [
+        "atomicity, consistency, isolation, durability with concrete failure examples"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S035",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Practice: analyze & fix 3 query plans",
+      "objectives": [
+        "given slow queries + plans, choose indexes and justify"
+      ],
+      "type": "practice",
+      "practiceKind": "sql",
+      "spacedReview": false
+    },
+    {
+      "id": "S036",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Isolation levels & read anomalies",
+      "objectives": [
+        "dirty, non-repeatable, phantom reads",
+        "which level prevents what"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S037",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "MVCC: how databases show snapshots",
+      "objectives": [
+        "InnoDB undo logs / Postgres tuples",
+        "what each transaction sees"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S038",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Algorithms: binary search",
+      "objectives": [
+        "loop invariants",
+        "lower/upper bound",
+        "off-by-one traps"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S039",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Row locks & SELECT ... FOR UPDATE",
+      "objectives": [
+        "pessimistic locking",
+        "gap/next-key locks in InnoDB"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S040",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Practice: deadlock scenario reasoning",
+      "objectives": [
+        "predict the deadlock and redesign lock ordering"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S041",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Optimistic locking with versions",
+      "objectives": [
+        "version column",
+        "retry loop",
+        "when optimistic beats pessimistic"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S042",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Deadlocks: cause, detection, retry",
+      "objectives": [
+        "lock ordering",
+        "reading SHOW ENGINE INNODB STATUS",
+        "safe retry"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S043",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Atomic conditional UPDATEs",
+      "objectives": [
+        "UPDATE ... WHERE seats > 0",
+        "affected-rows check",
+        "invariants without locks"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S044",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Final-seat race: exact interleaving",
+      "objectives": [
+        "walk through two concurrent transactions step by step",
+        "3 correct solutions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S045",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Practice: keyset pagination in PHP/SQL",
+      "objectives": [
+        "implement cursor pagination and compare with OFFSET"
+      ],
+      "type": "practice",
+      "practiceKind": "sql",
+      "spacedReview": false
+    },
+    {
+      "id": "S046",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Algorithms: merge intervals",
+      "objectives": [
+        "sort then sweep",
+        "overlap conditions",
+        "complexity"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S047",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Offset vs keyset pagination",
+      "objectives": [
+        "why OFFSET degrades",
+        "cursor pagination",
+        "Laravel cursorPaginate"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S048",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Zero-downtime schema changes",
+      "objectives": [
+        "expand/contract",
+        "old+new app versions coexisting",
+        "online DDL"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S049",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Algorithms: stacks/queues & linked lists",
+      "objectives": [
+        "valid parentheses",
+        "queue via two stacks",
+        "reverse a linked list"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S050",
+      "phase": 2,
+      "phaseName": "SQL, MySQL/PostgreSQL & concurrency",
+      "title": "Practice: backward-compatible migration plan",
+      "objectives": [
+        "design expand/contract steps for a column rename"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S051",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Big-O from zero: time & space",
+      "objectives": [
+        "dominant operations",
+        "amortized cost",
+        "hidden O(n²) in PHP (in_array in loop)"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S052",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Interview method for coding problems",
+      "objectives": [
+        "clarify → brute force → optimize → complexity → edge cases"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S053",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Arrays & strings patterns",
+      "objectives": [
+        "prefix sums",
+        "in-place operations",
+        "PHP string function costs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S054",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Hash maps & sets deep dive",
+      "objectives": [
+        "frequency counting",
+        "dedup",
+        "PHP array vs SplObjectStorage"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S055",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Practice: hash map & two pointers set",
+      "objectives": [
+        "3 problems, each with brute force → optimized"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S056",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Two pointers",
+      "objectives": [
+        "sorted pair sum",
+        "remove duplicates",
+        "container with most water"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S057",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Longest substring without repeating characters",
+      "objectives": [
+        "sliding window + map",
+        "step-by-step trace"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S058",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Recursion from zero",
+      "objectives": [
+        "base case, call stack, recursion tree",
+        "recursion → iteration"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S059",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Trees: traversal (DFS)",
+      "objectives": [
+        "pre/in/post order recursive and iterative",
+        "height, path sum"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S060",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Practice: trees BFS/DFS set",
+      "objectives": [
+        "3 problems with iterative + recursive solutions"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S061",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "BFS & level order",
+      "objectives": [
+        "queue-based BFS",
+        "shortest path in unweighted graph"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S062",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Graphs: representation & traversal",
+      "objectives": [
+        "adjacency list",
+        "visited set",
+        "connected components",
+        "cycle detection"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S063",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Heaps & top-K",
+      "objectives": [
+        "SplPriorityQueue / SplMinHeap",
+        "top-K frequent in O(n log k)"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S064",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Backtracking",
+      "objectives": [
+        "subsets, permutations",
+        "pruning",
+        "complexity"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S065",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Practice: heap & top-K timed",
+      "objectives": [
+        "top-K frequent + kth largest under time pressure"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S066",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Dynamic programming intro",
+      "objectives": [
+        "memoization vs tabulation",
+        "climbing stairs",
+        "coin change"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S067",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Intervals & sorting-based problems",
+      "objectives": [
+        "meeting rooms",
+        "insert interval",
+        "sort comparator in PHP (usort)"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S068",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Algorithm pattern sheet",
+      "objectives": [
+        "build a one-page map: signal in problem → pattern → complexity"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S069",
+      "phase": 3,
+      "phaseName": "Algorithms + PHP problem solving intensive",
+      "title": "Practice: one timed medium problem",
+      "objectives": [
+        "25-minute timed medium with full interview narration"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S070",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Redis from zero: single-threaded in-memory model",
+      "objectives": [
+        "event loop",
+        "why it is fast",
+        "persistence overview"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S071",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Data structures by access pattern",
+      "objectives": [
+        "strings, hashes, lists, sets, sorted sets, streams — pick by use case"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S072",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "TTL, expiration & eviction policies",
+      "objectives": [
+        "lazy+active expiry",
+        "allkeys-lru vs volatile-ttl",
+        "maxmemory"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S073",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Memory-aware key design",
+      "objectives": [
+        "naming, small hashes, big keys",
+        "MEMORY USAGE"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S074",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Practice: cache-aside with hit/miss metrics",
+      "objectives": [
+        "implement cache-aside in PHP with an array/Redis-like store"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S075",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Cache-aside, write-through, write-behind",
+      "objectives": [
+        "flow of each",
+        "consistency trade-offs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S076",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Invalidation & bounded staleness",
+      "objectives": [
+        "delete-on-write vs update",
+        "race between read and write",
+        "TTL as safety net"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S077",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Cache stampede & hot keys",
+      "objectives": [
+        "locking/single-flight, early refresh, jitter",
+        "local cache for hot keys"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S078",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Cache penetration & negative caching",
+      "objectives": [
+        "caching misses",
+        "bloom filter idea"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S079",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Practice: sliding-window rate limiter",
+      "objectives": [
+        "implement and test a limiter with multiple clients"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S080",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Rate limiting algorithms",
+      "objectives": [
+        "fixed window, sliding window log/counter, token bucket",
+        "atomic INCR/Lua"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S081",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Redis persistence, replication & cluster",
+      "objectives": [
+        "RDB vs AOF",
+        "replica lag",
+        "hash slots",
+        "failover"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S082",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Redis locks and why they do not replace DB correctness",
+      "objectives": [
+        "SET NX PX",
+        "lock expiry problems",
+        "fencing tokens"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S083",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Delivery semantics: at-least-once",
+      "objectives": [
+        "why exactly-once is hard",
+        "ack after processing"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S084",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Practice: idempotent job under duplicate delivery",
+      "objectives": [
+        "make a job safe to run twice",
+        "prove with test"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S085",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Idempotent consumers",
+      "objectives": [
+        "idempotency keys, dedup tables, natural idempotency"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S086",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Retries, backoff, jitter & dead letters",
+      "objectives": [
+        "exponential backoff",
+        "jitter",
+        "DLQ and poison messages",
+        "Laravel failed jobs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S087",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Algorithms: sliding-window frequency & graph",
+      "objectives": [
+        "anagram windows",
+        "one graph problem"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S088",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Interview drill: Redis failure scenarios",
+      "objectives": [
+        "Redis down? stale cache solutions? stampede? verbal answers"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S089",
+      "phase": 4,
+      "phaseName": "Redis, caching & asynchronous processing",
+      "title": "Practice: Redis design note",
+      "objectives": [
+        "design caching + invalidation + Redis-unavailable behavior for course catalog"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S090",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Inverted index from zero",
+      "objectives": [
+        "tokens → postings lists",
+        "why full-text search is fast"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S091",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Documents, mappings & dynamic mapping risks",
+      "objectives": [
+        "explicit mappings",
+        "field types",
+        "mapping explosion"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S092",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Analyzers & tokenizers",
+      "objectives": [
+        "standard vs custom analyzer",
+        "Arabic analyzer",
+        "normalization"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S093",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "text vs keyword",
+      "objectives": [
+        "full-text vs exact",
+        "multi-fields",
+        "sorting/aggregating on keyword"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S094",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Practice: design catalog search mapping & queries",
+      "objectives": [
+        "mapping + bool query + filters + aggregation for courses"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S095",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Query DSL: bool, must/should/filter",
+      "objectives": [
+        "query vs filter context",
+        "scoring",
+        "relevance basics (BM25)"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S096",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Aggregations & facets",
+      "objectives": [
+        "terms, range, nested aggs",
+        "cardinality accuracy"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S097",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Shards, replicas & routing",
+      "objectives": [
+        "how a search fans out",
+        "shard sizing",
+        "replicas for HA and reads"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S098",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Refresh, bulk indexing & updates",
+      "objectives": [
+        "near-real-time",
+        "refresh_interval",
+        "bulk sizing",
+        "updates = reindex doc"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S099",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Practice: zero-downtime reindex runbook",
+      "objectives": [
+        "write the step-by-step alias migration"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S100",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Deep pagination & search_after",
+      "objectives": [
+        "from/size limits",
+        "search_after + PIT"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S101",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Aliases & zero-downtime reindex",
+      "objectives": [
+        "read/write aliases",
+        "reindex API",
+        "cutover steps"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S102",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Search performance diagnosis",
+      "objectives": [
+        "profile API",
+        "slow logs",
+        "why correct results can still be slow"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S103",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "MySQL → OpenSearch sync & eventual consistency",
+      "objectives": [
+        "dual write problems",
+        "outbox/CDC",
+        "reconciliation jobs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S104",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Practice: DB-success / search-failure recovery",
+      "objectives": [
+        "design retry + reconciliation",
+        "build a reconciliation script in PHP"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S105",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Solr and Couchbase: when they fit",
+      "objectives": [
+        "Solr vs OpenSearch trade-offs",
+        "Couchbase document/KV modeling"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S106",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "When SQL alone is enough",
+      "objectives": [
+        "LIKE/full-text indexes",
+        "cost of running a search cluster"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S107",
+      "phase": 5,
+      "phaseName": "OpenSearch/Elasticsearch + Solr/Couchbase",
+      "title": "Practice: tree/heap + string problem",
+      "objectives": [
+        "two timed problems"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S108",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Monolith vs modular monolith vs microservices",
+      "objectives": [
+        "what problem each solves",
+        "cost of distribution"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S109",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Service boundaries & ownership",
+      "objectives": [
+        "bounded contexts",
+        "database-per-service trade-offs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S110",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Sync vs async communication",
+      "objectives": [
+        "HTTP/gRPC vs events",
+        "temporal coupling"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S111",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Timeouts done right",
+      "objectives": [
+        "connect vs read timeouts",
+        "timeout budgets across calls"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S112",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Practice: map boundaries in a Laravel monolith",
+      "objectives": [
+        "propose modules",
+        "justify what stays together"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S113",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Retries, backoff, jitter — and why retries are dangerous",
+      "objectives": [
+        "retry storms",
+        "idempotency requirement"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S114",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Circuit breakers & bulkheads",
+      "objectives": [
+        "states of a breaker",
+        "isolating resources",
+        "cascading failure"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S115",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Idempotency & deduplication across services",
+      "objectives": [
+        "idempotency keys in APIs",
+        "duplicate events"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S116",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Eventual consistency explained",
+      "objectives": [
+        "what users see",
+        "read-your-writes",
+        "compensations"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S117",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Practice: checkout workflow with downstream failures",
+      "objectives": [
+        "state diagram for payment/inventory/email failures"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S118",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Transactional outbox pattern",
+      "objectives": [
+        "DB transaction + outbox table + relay",
+        "Laravel implementation"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S119",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Sagas: orchestration vs choreography",
+      "objectives": [
+        "checkout saga",
+        "compensating actions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S120",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Why distributed transactions (2PC) are avoided",
+      "objectives": [
+        "2PC mechanics and failure modes"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S121",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Event ordering & poison messages",
+      "objectives": [
+        "partition keys",
+        "out-of-order handling",
+        "DLQ"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S122",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Practice: idempotent order API",
+      "objectives": [
+        "implement idempotency-key handling in PHP with tests"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S123",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Observability across services",
+      "objectives": [
+        "correlation IDs, tracing, structured logs, RED metrics"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S124",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Algorithms: graph traversal",
+      "objectives": [
+        "topological sort (dependency ordering)",
+        "cycle detection"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S125",
+      "phase": 6,
+      "phaseName": "Microservices + distributed systems",
+      "title": "Practice: outbox + queue flow",
+      "objectives": [
+        "implement outbox table + relay loop (SQLite/PHP)"
+      ],
+      "type": "practice",
+      "practiceKind": "sql",
+      "spacedReview": true
+    },
+    {
+      "id": "S126",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "System design interview framework",
+      "objectives": [
+        "requirements → scale → APIs → data → architecture → failure → trade-offs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S127",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Functional vs non-functional requirements",
+      "objectives": [
+        "latency, availability, consistency, durability targets"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S128",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Capacity estimation from zero",
+      "objectives": [
+        "DAU → RPS, peak factor, storage, bandwidth",
+        "back-of-envelope numbers"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S129",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "API design: idempotency, pagination, versioning, status codes",
+      "objectives": [
+        "REST resource design",
+        "error model"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S130",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Practice: design a URL shortener (timed)",
+      "objectives": [
+        "30-minute design with capacity estimate"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S131",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Data & source-of-truth decisions",
+      "objectives": [
+        "SQL vs NoSQL vs search vs cache",
+        "ownership of data"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S132",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Load balancing & stateless services",
+      "objectives": [
+        "L4 vs L7",
+        "sticky sessions",
+        "session storage"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S133",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Horizontal scaling & caching layers",
+      "objectives": [
+        "CDN, app cache, DB cache",
+        "what to scale first"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S134",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Read replicas & replication lag",
+      "objectives": [
+        "read-after-write problems and fixes"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S135",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Practice: design a high-traffic notification service",
+      "objectives": [
+        "design + first bottleneck + next scaling step"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S136",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Partitioning & sharding concepts",
+      "objectives": [
+        "range vs hash",
+        "hot partitions",
+        "resharding"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S137",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Queues for load leveling",
+      "objectives": [
+        "smoothing spikes",
+        "backpressure",
+        "consumer scaling"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S138",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "CAP & PACELC in practice",
+      "objectives": [
+        "what consistency/availability actually mean for a product"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S139",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Reliability, security, observability & cost in designs",
+      "objectives": [
+        "SLOs",
+        "threat surfaces",
+        "cost drivers"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S140",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Practice: capstone architecture + capacity",
+      "objectives": [
+        "design the LMS catalog/enrollment/order backend"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S141",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Case study: URL shortener",
+      "objectives": [
+        "full walkthrough with numbers and bottlenecks"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S142",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Case study: notification service",
+      "objectives": [
+        "fan-out, retries, preferences, rate limits"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S143",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Case study: catalog search with MySQL + OpenSearch + Redis",
+      "objectives": [
+        "tie the capstone together",
+        "what changes at 10×"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S144",
+      "phase": 7,
+      "phaseName": "System design fundamentals",
+      "title": "Practice: timed medium algorithm",
+      "objectives": [
+        "one timed problem + review missed patterns"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S145",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Containers from zero: images, layers, build context",
+      "objectives": [
+        "what a container really is",
+        "layer caching"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S146",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Multi-stage builds for Laravel",
+      "objectives": [
+        "composer stage, node stage, slim runtime",
+        "image size"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S147",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Docker networking & volumes",
+      "objectives": [
+        "bridge networks, DNS",
+        "bind mounts vs volumes"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S148",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Container security",
+      "objectives": [
+        "non-root, minimal images, secret handling, scanning"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S149",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Practice: Dockerfile for Laravel web + worker",
+      "objectives": [
+        "write a multi-stage Dockerfile",
+        "review for security"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S150",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Kubernetes from zero: Pods & Deployments",
+      "objectives": [
+        "desired state",
+        "ReplicaSets",
+        "rolling updates"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S151",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Services, Ingress, ConfigMaps & Secrets",
+      "objectives": [
+        "service discovery",
+        "ingress controllers",
+        "config injection"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S152",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Requests/limits & scheduling",
+      "objectives": [
+        "QoS classes",
+        "OOMKilled",
+        "CPU throttling"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S153",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Readiness vs liveness vs startup probes",
+      "objectives": [
+        "what each controls",
+        "common mistakes"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S154",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Practice: CI pipeline YAML",
+      "objectives": [
+        "write a GitHub Actions workflow with tests before image build"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S155",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Graceful shutdown",
+      "objectives": [
+        "SIGTERM, preStop, terminationGracePeriod",
+        "queue workers finishing jobs"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S156",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Rollouts, rollback & HPA",
+      "objectives": [
+        "maxSurge/maxUnavailable",
+        "kubectl rollout undo",
+        "autoscaling metrics"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S157",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Scaling Laravel queue workers separately",
+      "objectives": [
+        "worker deployments",
+        "queue-length-based scaling"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S158",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "CI pipelines: GitHub Actions / Jenkins",
+      "objectives": [
+        "build → test → checks → image → deploy",
+        "caching"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S159",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Practice: K8s manifests + probes",
+      "objectives": [
+        "deployment, service, probes, worker deployment"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S160",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Safe DB deployment & environment promotion",
+      "objectives": [
+        "migrations in pipelines",
+        "feature flags",
+        "promotion"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S161",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Troubleshooting: 3/3 Pods running but 502",
+      "objectives": [
+        "systematic investigation path"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S162",
+      "phase": 8,
+      "phaseName": "Docker + Kubernetes + CI/CD",
+      "title": "Practice: rollback runbook + timed binary search",
+      "objectives": [
+        "write runbook",
+        "solve one binary-search problem"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S163",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "SOLID with backend examples",
+      "objectives": [
+        "each principle with a Laravel before/after"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S164",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Coupling, cohesion & dependency inversion",
+      "objectives": [
+        "ports and adapters",
+        "depending on abstractions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S165",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Clean/hexagonal architecture pragmatically",
+      "objectives": [
+        "when it helps, when it over-engineers"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S166",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Modular monolith boundaries",
+      "objectives": [
+        "module APIs",
+        "enforcing boundaries",
+        "internal events"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S167",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Practice: refactor a coupled module",
+      "objectives": [
+        "apply DIP while preserving behavior",
+        "tests prove it"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": false
+    },
+    {
+      "id": "S168",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "REST semantics deep dive",
+      "objectives": [
+        "methods, safe/idempotent, status codes, HATEOAS reality"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S169",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "OpenAPI/Swagger contracts",
+      "objectives": [
+        "contract-first",
+        "schema reuse",
+        "generating docs/tests"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S170",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "AuthN vs AuthZ, RBAC & object-level authorization",
+      "objectives": [
+        "policies/gates",
+        "IDOR prevention"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S171",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "OWASP API risks part 1",
+      "objectives": [
+        "injection, broken auth, broken object authorization, mass assignment"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S172",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Practice: resource-level authorization",
+      "objectives": [
+        "implement a policy check preventing cross-user access"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S173",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "OWASP API risks part 2",
+      "objectives": [
+        "SSRF, resource exhaustion, secret exposure, security misconfiguration"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S174",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Testing pyramid & test doubles",
+      "objectives": [
+        "unit/integration/feature/contract/E2E",
+        "stubs, mocks, fakes, spies"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S175",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Test strategy for an order/payment workflow",
+      "objectives": [
+        "what to test at which level and why"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S176",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Avoiding over-engineering",
+      "objectives": [
+        "value vs cost of each abstraction",
+        "YAGNI with judgment"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S177",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Practice: OpenAPI for a capstone module",
+      "objectives": [
+        "write the spec for enrollment endpoints"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S178",
+      "phase": 9,
+      "phaseName": "Architecture + REST APIs + security + testing",
+      "title": "Practice: security review + re-solve a failed problem",
+      "objectives": [
+        "threat checklist on a previous exercise",
+        "redo a missed algorithm"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": true
+    },
+    {
+      "id": "S179",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Decision framework",
+      "objectives": [
+        "objective → constraints → options → evidence → trade-offs → decision → success criteria"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S180",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Architecture governance without bottlenecks",
+      "objectives": [
+        "ADRs, guardrails, delegation of decisions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S181",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Code review culture & ownership",
+      "objectives": [
+        "review goals",
+        "turnaround",
+        "ownership models"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S182",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Delegation, coaching & feedback",
+      "objectives": [
+        "situational leadership",
+        "SBI feedback model"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S183",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Practice: story 1 & 2 — architecture disagreement, incident",
+      "objectives": [
+        "write and rehearse two stories with real numbers only"
+      ],
+      "type": "practice",
+      "practiceKind": "verbal",
+      "spacedReview": false
+    },
+    {
+      "id": "S184",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Technical debt prioritization",
+      "objectives": [
+        "cost of delay",
+        "debt register",
+        "negotiating with product"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S185",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Incident leadership & blameless postmortems",
+      "objectives": [
+        "incident roles",
+        "timeline",
+        "action items that stick"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S186",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Working with product, QA, frontend & security",
+      "objectives": [
+        "shared definitions of done",
+        "escalation paths"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S187",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Handling disagreement",
+      "objectives": [
+        "disagree and commit",
+        "separating people from positions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S188",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Practice: story 3 & 4 — delivery pressure, coaching",
+      "objectives": [
+        "write and rehearse"
+      ],
+      "type": "practice",
+      "practiceKind": "verbal",
+      "spacedReview": true
+    },
+    {
+      "id": "S189",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Team effectiveness & delivery flow",
+      "objectives": [
+        "DORA metrics",
+        "WIP limits",
+        "flow efficiency"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S190",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Agile/Scrum done well",
+      "objectives": [
+        "planning, review, retro that actually change things"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S191",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Story framework: Context → Problem → Options → Decision → Execution → Result → Lesson",
+      "objectives": [
+        "turn real experiences into structured stories"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S192",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Scaling a 14-person backend team",
+      "objectives": [
+        "sub-teams, tech leads, standards without micromanaging"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S193",
+      "phase": 10,
+      "phaseName": "Backend Team Lead: engineering judgment & leadership",
+      "title": "Practice: story 5 + an ADR",
+      "objectives": [
+        "technical debt story + one architecture decision record"
+      ],
+      "type": "practice",
+      "practiceKind": "verbal",
+      "spacedReview": false
+    },
+    {
+      "id": "S194",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: backend fundamentals + SQL",
+      "objectives": [
+        "rapid-fire questions",
+        "2-minute answers then deep follow-ups"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S195",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: coding (timed)",
+      "objectives": [
+        "one easy + one medium with narration"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S196",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: system design (part 1)",
+      "objectives": [
+        "requirements, scale, API, data model"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S197",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: system design (part 2)",
+      "objectives": [
+        "architecture, failure modes, trade-offs, 10× question"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S198",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Practice: re-solve an earlier failure",
+      "objectives": [
+        "redo a previously failed algorithm without notes"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S199",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: production incident — DB + Redis + queue + OpenSearch",
+      "objectives": [
+        "troubleshooting walkthrough"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S200",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Mock: Team Lead / behavioral",
+      "objectives": [
+        "two stories under follow-up pressure"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S201",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Gap report",
+      "objectives": [
+        "rank gaps Critical/High/Medium/Low from the error log"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S202",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Targeted repair: top gap",
+      "objectives": [
+        "focused re-learning of the weakest topic"
+      ],
+      "type": "mock"
+    },
+    {
+      "id": "S203",
+      "phase": 11,
+      "phaseName": "Full Senior Backend interview simulation",
+      "title": "Practice: targeted repair exercise",
+      "objectives": [
+        "exercise on the highest-ranked gap"
+      ],
+      "type": "practice",
+      "practiceKind": "design",
+      "spacedReview": false
+    },
+    {
+      "id": "S204",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Final: PHP/Laravel + SQL deep assessment",
+      "objectives": [
+        "mixed questions at senior depth"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S205",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Final: Redis + OpenSearch + distributed systems",
+      "objectives": [
+        "failure-focused questions"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S206",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Final: capstone architecture review (part 1)",
+      "objectives": [
+        "API, DB, Redis, OpenSearch, queue"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S207",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Final: capstone architecture review (part 2)",
+      "objectives": [
+        "deployment, observability, failure"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S208",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Practice: final timed medium problem",
+      "objectives": [
+        "one timed medium + one previously weak pattern"
+      ],
+      "type": "practice",
+      "practiceKind": "php",
+      "spacedReview": true
+    },
+    {
+      "id": "S209",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "CV defensibility",
+      "objectives": [
+        "honest depth level and real example per technology"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S210",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Engineering principles one-pager",
+      "objectives": [
+        "write your principles"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S211",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "90-second self-introduction",
+      "objectives": [
+        "draft, refine, rehearse"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S212",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Maintenance plan",
+      "objectives": [
+        "30-day maintenance plan",
+        "20 hard questions for future review"
+      ],
+      "type": "learn"
+    },
+    {
+      "id": "S213",
+      "phase": 12,
+      "phaseName": "Final assessment + interview readiness",
+      "title": "Practice: Team Lead mock + \"decision you would change today\"",
+      "objectives": [
+        "behavioral mock"
+      ],
+      "type": "practice",
+      "practiceKind": "verbal",
+      "spacedReview": false
+    }
+  ]
+}

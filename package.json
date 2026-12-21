@@ -1,0 +1,105 @@
+{
+  "name": "learnlock",
+  "version": "2.0.0",
+  "description": "Daily focused learning sessions with an AI tutor: lesson, practice and quiz, with a gentle screen lock",
+  "main": "src/main/index.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test-now": "electron . --test-now",
+    "dev": "LEARNLOCK_NOKIOSK=1 electron . --dashboard",
+    "test": "node --test test/",
+    "validate": "node scripts/validate-curriculum.js",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "vendor": "cp node_modules/marked/marked.min.js node_modules/@highlightjs/cdn-assets/highlight.min.js node_modules/@highlightjs/cdn-assets/languages/dockerfile.min.js node_modules/@highlightjs/cdn-assets/styles/atom-one-dark.min.css src/renderer/vendor/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@highlightjs/cdn-assets": "^11.10.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0",
+    "marked": "^14.1.4"
+  },
+  "productName": "LearnLock",
+  "author": {
+    "name": "LearnLock contributors",
+    "email": "learnlock@users.noreply.github.com"
+  },
+  "build": {
+    "appId": "com.learnlock.app",
+    "productName": "LearnLock",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "prompts/**/*",
+      "curriculum/curriculum.json",
+      "build/icon.png",
+      "build/tray.png",
+      "build/tray@2x.png",
+      "build/trayTemplate.png",
+      "build/trayTemplate@2x.png",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "src/main/sql-child.js",
+      "node_modules/sql.js/**"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon-mac.png",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "LearnLock-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "LearnLock contributors <learnlock@users.noreply.github.com>"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

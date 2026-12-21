@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+content/
+*.log
+.DS_Store
+# personal learner profile from v1 (migrated into the app's data folder)
+prompts/profile.md
+# signed Shortcuts exports can embed the signer identity
+scripts/shortcuts/
