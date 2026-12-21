@@ -103,7 +103,7 @@ function onTimer() {
   const ev = T.step(L, timerCfg());
   S.save();
   if (ev === 'auto-resume') { log('PAUSE auto-resume (pause budget used)'); showLockAgain(); }
-  if (ev === 'expired') { log(`TIME UP ${L.slotKey}`); notify('LearnLock', 'Time is up. Extend, or save your answers and continue tomorrow.'); }
+  if (ev === 'expired') { log(`TIME UP ${L.slotKey}`); notify('LearnLock', M('timeUp')); }
   if (ev === 'grace-over') { log('TIME UP no answer -> save & continue next session'); endLock('saved'); return; }
   broadcast('timer:update', timerState());
   armTimer();
@@ -118,7 +118,7 @@ async function startLock(slotKey, { test = false, minutes } = {}) {
   let L = st.activeLock;
   if (!L) {
     const s = S.pickSession(new Date());
-    if (!s) { log('No sessions left in the roadmap.'); notify('LearnLock', 'You finished the whole roadmap 🎓'); return; }
+    if (!s) { log('No sessions left in the roadmap.'); notify('LearnLock', M('roadmapDone')); return; }
     L = T.create({ slotKey, sessionId: s.id, test, durationMs: (minutes || st.settings.session.durationMin) * 60000 });
     st.activeLock = L;
     if (!test) st.days[slotKey] = { status: 'started', sessionId: s.id, at: new Date().toISOString() };
@@ -176,8 +176,8 @@ function endLock(reason) {
   lock.hide();
   focus.off();
   refreshTray();
-  if (status === 'passed') notify('LearnLock', `Well done! Session complete — streak ${st.progress.streak} 🔥`);
-  if (status === 'saved') notify('LearnLock', 'Your answers are saved. This topic continues next session.');
+  if (status === 'passed') notify('LearnLock', M('passed', { n: st.progress.streak }));
+  if (status === 'saved') notify('LearnLock', M('saved'));
 }
 
 // ---------------------------------------------------------------- pause
@@ -209,6 +209,45 @@ const seen = { prepared: new Set(), ready: new Set(), reminded: new Set() };
 
 function closeReminder() { if (reminderWin && !reminderWin.isDestroyed()) reminderWin.destroy(); reminderWin = null; }
 
+// Tray + notification strings (the renderer has its own dictionary in src/renderer/i18n.js).
+function uiLang() {
+  const st = S.get();
+  if (st.settings.ui && st.settings.ui.lang) return st.settings.ui.lang;
+  return ['ar', 'ar-en'].includes(st.profile.language) ? 'ar' : 'en';
+}
+const MSG = {
+  en: {
+    timeUp: 'Time is up. Extend, or save your answers and continue tomorrow.',
+    roadmapDone: 'You finished the whole roadmap 🎓',
+    passed: 'Well done! Session complete — streak {n} 🔥',
+    saved: 'Your answers are saved. This topic continues next session.',
+    locksAt: 'LearnLock — session locks at {t}',
+    locksAtBody: '{title} · start now or it starts automatically',
+    ready: "LearnLock — today's topic is ready",
+    readyBody: '{title}\nStart any time before {t}.',
+    resume: 'Resume session', startToday: "Start today's session — {title}", learnAhead: 'Learn ahead — {title}',
+    todayOpen: 'Today: start any time before {t}', todayDone: 'Today: done or no session',
+    dashboard: 'Open dashboard', settings: 'Settings', quit: 'Quit LearnLock',
+  },
+  ar: {
+    timeUp: 'انتهى الوقت. مدّد الوقت، أو احفظ إجاباتك وأكمل غداً.',
+    roadmapDone: 'أنهيت الخطة التعليمية كاملة 🎓',
+    passed: 'أحسنت! اكتملت الجلسة — سلسلة الأيام {n} 🔥',
+    saved: 'تم حفظ إجاباتك. يكمل هذا الموضوع في الجلسة القادمة.',
+    locksAt: 'LearnLock — تبدأ الجلسة الساعة {t}',
+    locksAtBody: '{title} · ابدأ الآن أو ستبدأ تلقائياً',
+    ready: 'LearnLock — موضوع اليوم جاهز',
+    readyBody: '{title}\nابدأ في أي وقت قبل {t}.',
+    resume: 'استئناف الجلسة', startToday: 'ابدأ جلسة اليوم — {title}', learnAhead: 'تعلّم مسبقاً — {title}',
+    todayOpen: 'اليوم: ابدأ في أي وقت قبل {t}', todayDone: 'اليوم: انتهت الجلسة أو لا توجد جلسة',
+    dashboard: 'فتح لوحة التحكم', settings: 'الإعدادات', quit: 'إنهاء LearnLock',
+  },
+};
+function M(key, vars = {}) {
+  const str = (MSG[uiLang()] || MSG.en)[key] || MSG.en[key] || key;
+  return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+}
+
 function notify(title, body, onClick) {
   try {
     if (!Notification.isSupported()) return;
@@ -220,7 +259,7 @@ function notify(title, body, onClick) {
 
 function showReminder(slot) {
   const s = S.pickSession(slot.start);
-  notify(`LearnLock — session locks at ${slot.deadline}`, `${s ? s.title : ''} · start now or it starts automatically`);
+  notify(M('locksAt', { t: slot.deadline }), M('locksAtBody', { title: s ? s.title : '' }));
   closeReminder();
   const wa = screen.getPrimaryDisplay().workArea;
   reminderWin = new BrowserWindow({
@@ -247,7 +286,7 @@ function tick() {
     } else if (a.type === 'ready') {
       seen.ready.add(slot.key);
       const s = S.pickSession(now);
-      notify("LearnLock — today's topic is ready", `${s ? s.title : ''}\nStart any time before ${slot.deadline}.`, openDashboard);
+      notify(M('ready'), M('readyBody', { title: s ? s.title : '', t: slot.deadline }), openDashboard);
     } else if (a.type === 'remind') {
       seen.reminded.add(slot.key);
       showReminder(slot);
@@ -553,6 +592,8 @@ function saveSettings(patch, { force = false } = {}) {
   if (patch.lockMode) s.lockMode = patch.lockMode === 'soft' ? 'soft' : 'strict';
   if (patch.focus) s.focus = { ...s.focus, ...patch.focus };
   if ('autostart' in patch) { s.autostart = !!patch.autostart; autostart.set(s.autostart); }
+  if (patch.ui) { s.ui = { lang: ['en', 'ar'].includes(patch.ui.lang) ? patch.ui.lang : '' }; refreshTray(); }
+  if (patch.display) s.display = { textDir: ['auto', 'rtl', 'ltr'].includes(patch.display.textDir) ? patch.display.textDir : 'auto' };
   if (patch.ai) {
     const { provider, model, baseUrl, claudePath } = patch.ai;
     if (provider && !(provider in ai.PROVIDERS)) return { ok: false, error: 'Unknown AI provider.' };
@@ -566,6 +607,7 @@ function saveSettings(patch, { force = false } = {}) {
   return { ok: true, settings: publicSettings() };
 }
 
+ipcMain.handle('ui:prefs', () => ({ lang: uiLang(), textDir: S.get().settings.display.textDir }));
 ipcMain.handle('settings:save', (_e, patch) => saveSettings(patch, { force: !S.get().setupDone }));
 ipcMain.handle('ai:test', async (_e, override) => {
   try {
@@ -647,11 +689,11 @@ function refreshTray() {
   const open = Sch.openSlotToday(new Date(), schedCtx());
   const next = S.pickSession(new Date());
   const items = [];
-  if (L && L.status === 'paused') items.push({ label: 'Resume session', click: () => ipcMain.emit('timer:resume-from-tray') });
-  else if (!L && next) items.push({ label: open ? `Start today's session — ${next.title.slice(0, 40)}` : `Learn ahead — ${next.title.slice(0, 40)}`, click: startNow });
-  items.push({ label: open ? `Today: start any time before ${open.deadline}` : 'Today: done or no session', enabled: false });
-  items.push({ type: 'separator' }, { label: 'Open dashboard', click: () => openDashboard() }, { label: 'Settings', click: () => openDashboard('settings') });
-  items.push({ type: 'separator' }, { label: 'Quit LearnLock', enabled: !L, click: () => app.quit() });
+  if (L && L.status === 'paused') items.push({ label: M('resume'), click: () => ipcMain.emit('timer:resume-from-tray') });
+  else if (!L && next) items.push({ label: M(open ? 'startToday' : 'learnAhead', { title: next.title.slice(0, 40) }), click: startNow });
+  items.push({ label: open ? M('todayOpen', { t: open.deadline }) : M('todayDone'), enabled: false });
+  items.push({ type: 'separator' }, { label: M('dashboard'), click: () => openDashboard() }, { label: M('settings'), click: () => openDashboard('settings') });
+  items.push({ type: 'separator' }, { label: M('quit'), enabled: !L, click: () => app.quit() });
   tray.setContextMenu(Menu.buildFromTemplate(items));
 }
 ipcMain.on('timer:resume-from-tray', () => {

@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('ll', {
   // reminder
   reminderContext: inv('reminder:context'), reminderClose: inv('reminder:close'), reminderStartNow: inv('reminder:startNow'),
   // dashboard / settings
+  uiPrefs: inv('ui:prefs'),
   dashData: inv('dash:data'), saveSettings: inv('settings:save'), saveProfile: inv('profile:save'), testAi: inv('ai:test'),
   changeMaster: inv('dash:changeMaster'), dashReschedule: inv('dash:reschedule'), startNow: inv('dash:startNow'), startTest: inv('dash:test'),
   onDashTab: on('dash:tab'),

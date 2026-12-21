@@ -1,6 +1,6 @@
 {
   "name": "learnlock",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Daily focused learning sessions with an AI tutor: lesson, practice and quiz, with a gentle screen lock",
   "main": "src/main/index.js",
   "private": true,

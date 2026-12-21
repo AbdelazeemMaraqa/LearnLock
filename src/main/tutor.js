@@ -12,6 +12,7 @@ const LANGUAGE_RULES = {
   'ar-en': `Mix Arabic and English naturally, the way Arab software engineers talk at work.
 - Explain intuition, "why", analogies and story in Arabic (Modern Standard with a light Levantine feel is fine).
 - Keep ALL technical terms, code, SQL, commands, identifiers and interview phrasing in English (e.g. "الـ transaction بتمسك الـ row lock لحد ما يصير commit").
+- Each sentence keeps Arabic grammar and reads right-to-left: start sentences and bullet points with Arabic words, and put English terms inside the sentence (write "الـ Interface هي…", not "Interface هي…").
 - If the learner writes in one language, you may lean toward that language, but keep the mix.`,
   ar: 'Write in Arabic, keeping technical terms, code and identifiers in English.',
 };

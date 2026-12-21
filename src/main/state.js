@@ -38,6 +38,8 @@ const DEFAULTS = {
     focus: { enabled: process.platform === 'darwin', onShortcut: 'LearnLock Focus On', offShortcut: 'LearnLock Focus Off' },
     ai: { provider: 'claude-cli', model: '', baseUrl: '', claudePath: '', keys: {} },
     masterHash: null, // scrypt "salt:hash"
+    ui: { lang: '' }, // '' = follow the tutor language (ar/ar-en -> ar), else 'en' | 'ar'
+    display: { textDir: 'auto' }, // lesson text direction: auto | rtl | ltr
   },
   profile: {
     name: '', role: '', stack: '', goals: '', weakAreas: '',

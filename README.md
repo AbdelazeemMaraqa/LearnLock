@@ -26,14 +26,17 @@ Download the latest build for your OS from **[Releases](../../releases)**:
 | Ubuntu / Debian | `learnlock_x.y.z_amd64.deb` | `sudo apt install ./learnlock_x.y.z_amd64.deb` |
 | Other Linux | `LearnLock-x.y.z.AppImage` | `chmod +x LearnLock-*.AppImage && ./LearnLock-*.AppImage` |
 
-On first launch, a short setup wizard asks for:
+On first launch, a short setup wizard walks you through 5 steps. Every setting has an ⓘ hint, and anything optional is folded away:
 
-1. **About you**: role, stack, goals, weak areas, and the tutor's language (English, Arabic/English mix, Arabic, or your own instruction).
-2. **AI provider**: pick one and press **Test connection**.
-3. **Roadmap**: built-in, AI-built from your goals, or uploaded.
-4. **Schedule**: learning days, the window start and the deadline.
-5. **Session & quiz**: duration, lesson length, question count and types, pause and extend limits.
-6. **Master code**: the emergency way out of a session without passing the quiz. Every use is logged.
+1. **About you**: your goal (the only required field), plus role and the lesson language: English, Arabic with English terms, Arabic, or your own instruction.
+2. **AI**: pick a provider. **Test & continue** checks the connection before moving on.
+3. **Roadmap**: pick the built-in track, generate one from your goals, or upload your own. The button at the bottom says what it will use, for example *Use my AI roadmap (42 sessions)*, and asks you to confirm.
+4. **Your routine**: learning days, the start window and deadline, session length, and a quiz style (Quick, Balanced or Thorough). Exact limits are under *Advanced*.
+5. **Finish**: set the master code, the emergency way out of a session without passing the quiz. Every use is logged.
+
+**Language:** the app works in **English** and **Arabic**, with a right-to-left layout in Arabic. Switch with **English | العربية** in the top corner or under Settings. It starts in Arabic if you choose an Arabic lesson language.
+
+**Mixed Arabic/English lessons:** each paragraph gets its direction from its content, so an Arabic sentence that starts with an English term still reads right to left, and code stays left to right. If a paragraph still looks wrong, the **⇄** button on the session screen switches between automatic, right-to-left and left-to-right.
 
 LearnLock then lives in the menu bar (macOS, the padlock icon) or the system tray (Windows/Linux). Click it to start today's session, open the dashboard, or change settings.
 
