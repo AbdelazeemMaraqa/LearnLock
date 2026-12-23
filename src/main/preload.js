@@ -16,7 +16,7 @@ contextBridge.exposeInMainWorld('ll', {
   // dashboard / settings
   uiPrefs: inv('ui:prefs'),
   dashData: inv('dash:data'), saveSettings: inv('settings:save'), saveProfile: inv('profile:save'), testAi: inv('ai:test'),
-  changeMaster: inv('dash:changeMaster'), dashReschedule: inv('dash:reschedule'), startNow: inv('dash:startNow'), startTest: inv('dash:test'),
+  changeMaster: inv('dash:changeMaster'), dashReschedule: inv('dash:reschedule'), startNow: inv('dash:startNow'), startSession: inv('dash:startSession'), startTest: inv('dash:test'),
   onDashTab: on('dash:tab'),
   // roadmap
   roadmapBuild: inv('roadmap:build'), roadmapFromJson: inv('roadmap:fromJson'), roadmapSave: inv('roadmap:save'),

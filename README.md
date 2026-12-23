@@ -38,6 +38,10 @@ On first launch, a short setup wizard walks you through 5 steps. Every setting h
 
 **Mixed Arabic/English lessons:** each paragraph gets its direction from its content, so an Arabic sentence that starts with an English term still reads right to left, and code stays left to right. If a paragraph still looks wrong, the **⇄** button on the session screen switches between automatic, right-to-left and left-to-right.
 
+**Learn at your own pace:** on the dashboard's **Roadmap** tab every session has a **Start** button, so you can learn ahead or jump to a specific topic. A session you pass is marked done and skipped on its scheduled day.
+
+**Lessons and quizzes:** lessons start from the basics in simple words and build up level by level. Pick the quiz difficulty (**Easy**, **Medium** or **Hard**) in Settings. Written answers only need one or two lines. The weekly practice day is optional: choose *No practice day* to follow the roadmap in order.
+
 LearnLock then lives in the menu bar (macOS, the padlock icon) or the system tray (Windows/Linux). Click it to start today's session, open the dashboard, or change settings.
 
 ## AI providers

@@ -111,13 +111,14 @@ function onTimer() {
 
 function startTest(minutes) { startLock(`test@${Date.now()}`, { test: true, minutes }); }
 
-async function startLock(slotKey, { test = false, minutes } = {}) {
+async function startLock(slotKey, { test = false, minutes, sessionId } = {}) {
   const st = S.get();
   if (lock.isActive()) return;
   if (st.activeLock && st.activeLock.slotKey !== slotKey) return; // another session is running (maybe paused)
   let L = st.activeLock;
   if (!L) {
-    const s = S.pickSession(new Date());
+    const chosen = sessionId && S.sessionById(sessionId);
+    const s = chosen && !st.progress.completed[chosen.id] ? chosen : S.pickSession(new Date());
     if (!s) { log('No sessions left in the roadmap.'); notify('LearnLock', M('roadmapDone')); return; }
     L = T.create({ slotKey, sessionId: s.id, test, durationMs: (minutes || st.settings.session.durationMin) * 60000 });
     st.activeLock = L;
@@ -299,11 +300,13 @@ function tick() {
 }
 
 // Start today's session now (any time), or an extra session if today's is done.
-function startNow() {
+// sessionId: start that roadmap session instead of the next one (learn ahead / pick a topic).
+function startNow(sessionId) {
   if (S.get().activeLock) return false;
+  if (sessionId) { const s = S.sessionById(sessionId); if (!s || S.get().progress.completed[s.id]) return false; }
   const open = Sch.openSlotToday(new Date(), schedCtx());
   const today = S.ymd(new Date());
-  startLock(open ? open.key : `${today}@extra${Date.now()}`);
+  startLock(open ? open.key : `${today}@extra${Date.now()}`, { sessionId });
   return true;
 }
 
@@ -563,7 +566,7 @@ function saveSettings(patch, { force = false } = {}) {
     if (!HHMM.test(n.windowStart) || !HHMM.test(n.deadline)) return { ok: false, error: 'Times must be HH:MM.' };
     if (n.windowStart >= n.deadline) return { ok: false, error: 'The window start must be before the deadline.' };
     n.reminderMin = clampInt(n.reminderMin, 0, 120, 15);
-    n.practiceDay = clampInt(n.practiceDay, 0, 6, 3);
+    n.practiceDay = clampInt(n.practiceDay, -1, 6, -1); // -1 = no practice day
     s.schedule = n;
   }
   if (patch.session) {
@@ -577,6 +580,7 @@ function saveSettings(patch, { force = false } = {}) {
     const n = { ...s.quiz, ...patch.quiz, types: { ...s.quiz.types, ...(patch.quiz.types || {}) } };
     n.count = clampInt(n.count, 1, 20, 5);
     n.passPercent = clampInt(n.passPercent, 0, 100, 70);
+    if (!['easy', 'medium', 'hard'].includes(n.difficulty)) n.difficulty = 'medium';
     if (!Object.values(n.types).some(Boolean)) return { ok: false, error: 'Choose at least one question type.' };
     s.quiz = n;
   }
@@ -659,6 +663,11 @@ ipcMain.handle('dash:changeMaster', (_e, { oldCode, newCode }) => {
 });
 ipcMain.handle('dash:reschedule', (_e, args) => reschedule(args));
 ipcMain.handle('dash:startNow', () => { if (dashWin) dashWin.close(); return startNow(); });
+ipcMain.handle('dash:startSession', (_e, id) => {
+  if (S.get().activeLock) return false;
+  if (dashWin) dashWin.close();
+  return startNow(String(id || ''));
+});
 ipcMain.handle('dash:test', () => { if (S.get().activeLock) return false; if (dashWin) dashWin.close(); startTest(3); return true; });
 
 ipcMain.handle('setup:finish', (_e, { code }) => {

@@ -24,13 +24,13 @@ const DEFAULTS = {
   settings: {
     schedule: {
       days: [6, 0, 1, 2, 3], // JS getDay(): 0=Sun..6=Sat. Default Sat–Wed.
-      practiceDay: 3, // Wednesday
+      practiceDay: -1, // -1 = no practice day (follow the roadmap order); 0-6 = that weekday prefers practice sessions
       windowStart: '09:00', // today's session can be started any time from here…
       deadline: '18:00', // …and auto-locks at the deadline if not started yet
       reminderMin: 15,
     },
     session: { durationMin: 30, lessonLength: 'short', includePractice: true },
-    quiz: { count: 5, types: { mcq: true, tf: false, short: false, code: false }, passPercent: 70 },
+    quiz: { count: 5, types: { mcq: true, tf: false, short: false, code: false }, passPercent: 70, difficulty: 'medium' },
     timer: { extendStepMin: 10, maxExtensions: 3, maxPauseMin: 15, graceSec: 60 },
     reschedulesPerWeek: 2,
     lockMode: process.platform === 'linux' ? 'soft' : 'strict', // strict = kiosk; soft = full-screen window
@@ -237,8 +237,10 @@ function pickSession(date = new Date()) {
   const C = getCurriculum();
   const done = st.progress.completed;
   const hasPractice = C.sessions.some((s) => s.type === 'practice');
-  const isPracticeDay = hasPractice && date.getDay() === st.settings.schedule.practiceDay;
-  const pending = st.progress.incomplete.map(sessionById).filter(Boolean);
+  const pd = st.settings.schedule.practiceDay;
+  const pending = st.progress.incomplete.map(sessionById).filter((s) => s && !done[s.id]);
+  if (pd == null || pd < 0) return pending[0] || C.sessions.find((s) => !done[s.id]) || null; // no practice day: roadmap order
+  const isPracticeDay = hasPractice && date.getDay() === pd;
   const wanted = isPracticeDay ? ['practice'] : ['learn', 'mock', 'review'];
   const p = pending.find((s) => wanted.includes(s.type)) || pending[0];
   if (p) return p;

@@ -6,6 +6,11 @@ const { STR, t, setLang } = require('../src/renderer/i18n.js');
 test('Arabic sentence that starts with an English term is right-to-left', () => {
   assert.strictEqual(dirFor('Interface هي عقد يحدد الدوال التي يجب على الكلاس تنفيذها'), 'rtl');
   assert.strictEqual(dirFor('الـ transaction بتمسك الـ row lock لحد ما يصير commit'), 'rtl');
+  // English-heavy Arabic sentences (more Latin letters than Arabic) are still Arabic sentences.
+  assert.strictEqual(dirFor('Repository Pattern بيفصل الـ business logic عن الـ database layer'), 'rtl');
+  assert.strictEqual(dirFor('Dependency Injection Container يحل dependencies'), 'rtl');
+  assert.strictEqual(dirFor('Eloquent ORM'), 'ltr');
+  assert.strictEqual(dirFor('مرحبا'), 'rtl');
 });
 test('English text, even with one Arabic word, stays left-to-right', () => {
   assert.strictEqual(dirFor('An interface defines a contract that classes implement (عقد).'), 'ltr');

@@ -10,11 +10,11 @@ const TUTOR_TEMPLATE = fs.readFileSync(path.join(S.ROOT, 'prompts', 'tutor.md'),
 const LANGUAGE_RULES = {
   en: 'Write everything in clear, simple English.',
   'ar-en': `Mix Arabic and English naturally, the way Arab software engineers talk at work.
-- Explain intuition, "why", analogies and story in Arabic (Modern Standard with a light Levantine feel is fine).
+- Explain intuition, "why", analogies and story in simple, everyday Arabic (a light Levantine feel is fine). Avoid formal or academic Arabic words.
 - Keep ALL technical terms, code, SQL, commands, identifiers and interview phrasing in English (e.g. "الـ transaction بتمسك الـ row lock لحد ما يصير commit").
 - Each sentence keeps Arabic grammar and reads right-to-left: start sentences and bullet points with Arabic words, and put English terms inside the sentence (write "الـ Interface هي…", not "Interface هي…").
 - If the learner writes in one language, you may lean toward that language, but keep the mix.`,
-  ar: 'Write in Arabic, keeping technical terms, code and identifiers in English.',
+  ar: 'Write in simple, everyday Arabic (not formal or academic), keeping technical terms, code and identifiers in English.',
 };
 
 function profileText() {
@@ -46,6 +46,10 @@ function systemPrompt() {
     + `\n\n${profileText()}`;
 }
 
+// Bump when prompts change in a way that should regenerate cached lessons/quizzes/practice.
+const PROMPT_V = 2;
+const PLAIN = 'Use simple words and short sentences, as for a beginner; explain any technical term in plain words.';
+
 const langHint = () => {
   const l = S.get().profile.language;
   return l === 'ar-en' ? 'Arabic/English mix' : l === 'ar' ? 'Arabic (technical terms in English)' : l === 'custom' ? 'the learner\'s chosen language' : 'English';
@@ -56,14 +60,14 @@ const LESSON_SCHEMA = {
   type: 'object',
   properties: {
     title: { type: 'string' },
-    hook_md: { type: 'string', description: 'Why this matters for the learner, 2-4 sentences' },
+    hook_md: { type: 'string', description: 'A simple real-life analogy plus why this matters, 2-3 short sentences, no jargon' },
     sections: { type: 'array', items: { type: 'object', properties: { heading: { type: 'string' }, body_md: { type: 'string' } }, required: ['heading', 'body_md'] } },
     examples: { type: 'array', items: { type: 'object', properties: { title: { type: 'string' }, body_md: { type: 'string' } }, required: ['title', 'body_md'] } },
-    where_it_breaks_md: { type: 'string' },
+    where_it_breaks_md: { type: 'string', description: 'Optional: 1-3 common beginner mistakes, short' },
     interview_questions: { type: 'array', items: { type: 'object', properties: { q: { type: 'string' }, model_answer_md: { type: 'string' } }, required: ['q', 'model_answer_md'] } },
     key_takeaways: { type: 'array', items: { type: 'string' } },
   },
-  required: ['title', 'hook_md', 'sections', 'examples', 'where_it_breaks_md', 'interview_questions', 'key_takeaways'],
+  required: ['title', 'hook_md', 'sections', 'examples', 'key_takeaways'],
 };
 
 const QUESTION_TYPES = ['mcq', 'tf', 'short', 'code'];
@@ -126,18 +130,25 @@ function sessionBrief(session, review) {
 
 // ---------- content settings -> cache keys ----------
 const LESSON_SIZES = {
-  short: { minutes: 7, sections: '2-3', examples: '1', interview: '2' },
-  standard: { minutes: 12, sections: '3-5', examples: '2', interview: '3' },
-  deep: { minutes: 18, sections: '4-6', examples: '2-3', interview: '3-4' },
+  short: { minutes: 7, levels: 'Level 1 and Level 2 (add Level 3 only if an objective needs it)', examples: '1' },
+  standard: { minutes: 12, levels: 'Level 1, Level 2 and Level 3', examples: '1-2' },
+  deep: { minutes: 18, levels: 'Level 1, Level 2 and Level 3, with a little more detail in Level 3', examples: '2' },
 };
+const DIFFICULTY = {
+  easy: { quiz: 'EASY: check the key ideas exactly as the lesson explained them. Clear, direct questions; wrong options are clearly wrong. No tricks.', grade: 'Be generous: give full marks when the main idea is right, even if the wording is rough.' },
+  medium: { quiz: 'MEDIUM: check understanding by applying the idea to a simple new example. Plausible wrong options, no tricks.', grade: 'Give full marks when the key idea is right; partial credit when it is half right.' },
+  hard: { quiz: 'HARD: realistic work scenarios and important edge cases from the lesson. Close, plausible wrong options.', grade: 'Be strict: full marks only when the key idea is right and precise.' },
+};
+const difficulty = () => DIFFICULTY[S.get().settings.quiz.difficulty] || DIFFICULTY.medium;
+const wantsInterview = () => /interview|مقابل/i.test(`${S.get().profile.goals} ${S.getCurriculum().title} ${S.getCurriculum().context || ''}`);
 const hash = (o) => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 10);
 function contentKeys() {
   const st = S.get().settings;
   const p = S.get().profile;
   return {
-    lesson: hash({ len: st.session.lessonLength, lang: p.language }),
-    quiz: hash({ q: st.quiz.count, t: st.quiz.types, lang: p.language }),
-    practice: hash({ on: st.session.includePractice, lang: p.language }),
+    lesson: hash({ len: st.session.lessonLength, lang: p.language, v: PROMPT_V }),
+    quiz: hash({ q: st.quiz.count, t: st.quiz.types, lang: p.language, d: st.quiz.difficulty || 'medium', v: PROMPT_V }),
+    practice: hash({ on: st.session.includePractice, lang: p.language, v: PROMPT_V }),
   };
 }
 
@@ -167,15 +178,21 @@ function genLesson(session, review) {
   const size = LESSON_SIZES[S.get().settings.session.lessonLength] || LESSON_SIZES.short;
   const prompt = `${sessionBrief(session, review)}
 
-Write today's lesson. It must be readable in about ${size.minutes} minutes: dense, focused, no filler.
+Write today's lesson for a beginner. It must be readable in about ${size.minutes} minutes.
 Requirements:
-- Language: ${langHint()}. Start from zero and climb quickly to real depth.
-- ${size.sections} sections, each explaining the mechanism clearly; small ASCII diagrams in code fences only when they really help.
-- ${size.examples} concrete example(s) with code where relevant.
-- "where_it_breaks_md": the main failure modes / edge cases and how to recover (short).
-- ${size.interview} interview questions with concise model answers.
-- 3-5 key takeaways.
-- ${session.type === 'practice' ? 'This is a PRACTICE day: keep the lesson very short (a recap + strategy for the exercise).' : session.type === 'mock' ? 'This is a MOCK INTERVIEW session: the lesson is the interviewer brief, the questions, and what a strong answer contains.' : 'Full lesson.'}
+- Language: ${langHint()}. ${PLAIN}
+- hook_md: start with a simple real-life analogy, then say in plain words why this matters.
+- sections: a ladder from easy to harder. Use ${size.levels}:
+  - "Level 1": the idea. What it is and why we need it, with no jargon.
+  - "Level 2": how it works, step by step, with a tiny example.
+  - "Level 3": how it is used in real work (only what today's objectives need).
+  Headings start with the level, e.g. "Level 1: …" (in the lesson language). Short paragraphs or bullet points. A small ASCII diagram only if it really helps.
+- examples: ${size.examples} small, concrete example(s); keep code short and explain each line in plain words.
+- where_it_breaks_md: optional, 1-3 common beginner mistakes (one line each), or leave empty.
+- interview_questions: ${wantsInterview() ? 'at most 2, with short simple model answers' : 'leave empty'}.
+- key_takeaways: 3 short sentences.
+- Leave out anything today's objectives do not need (history, rare edge cases, alternatives, version details).
+- ${session.type === 'practice' ? 'This is a PRACTICE day: keep the lesson very short (a simple recap + how to approach the exercise).' : session.type === 'mock' ? 'This is a MOCK INTERVIEW session: the lesson is the interviewer brief, the questions, and what a good answer contains, in simple words.' : 'Full lesson.'}
 Return only the structured output.`;
   return ai.generate({ system: systemPrompt(), prompt, schema: LESSON_SCHEMA });
 }
@@ -185,14 +202,16 @@ function genQuiz(session, review, previous = []) {
   const parts = [];
   if (mix.mcq) parts.push(`${mix.mcq} "mcq" (4 short options each, answer_index 0-based, plausible distractors)`);
   if (mix.tf) parts.push(`${mix.tf} "tf" (true/false: options exactly ["True","False"], answer_index 0 for True, 1 for False)`);
-  if (mix.short) parts.push(`${mix.short} "short" (explain why / trade-off / failure in 2-4 sentences; include a rubric)`);
-  if (mix.code) parts.push(`${mix.code} "code" (write or fix a SHORT snippet / query, or predict behavior; include a rubric)`);
+  if (mix.short) parts.push(`${mix.short} "short" (answerable in ONE or TWO lines: a short definition, a reason, or naming the right thing. No essays, no trade-off discussion, no code. rubric: the one key idea a correct answer must contain)`);
+  if (mix.code) parts.push(`${mix.code} "code" (fix, complete or predict ONE line of code or query; show at most 3 lines of code in the question. The answer is just the line, no explanation needed. rubric: the exact fix or result)`);
   const avoid = previous.length ? `\nDo NOT repeat these earlier questions:\n- ${previous.join('\n- ')}` : '';
   const prompt = `${sessionBrief(session, review)}
 
-Create a SHORT quiz that checks real understanding of today's topic (not trivia). The learner has little time: keep every question brief and quick to read.
+Create a SHORT quiz on today's lesson (not trivia). The learner has little time: keep every question brief and quick to read.
+- Difficulty: ${difficulty().quiz}
+- Ask only about what the lesson taught.
 - Exactly ${count} questions: ${parts.join(', ')}.
-- Language: ${langHint()}. explanation_md: one or two sentences on why the correct answer is correct.
+- Language: ${langHint()}. Simple words. explanation_md: one or two simple sentences on why the correct answer is correct.
 - ids: q1..q${count}.${avoid}
 Return only the structured output.`;
   return ai.generate({ system: systemPrompt(), prompt, schema: QUIZ_SCHEMA }).then((q) => normalizeQuiz(q, count));
@@ -220,7 +239,8 @@ Create ONE small hands-on practice exercise that fits in ~${session.type === 'pr
 - python: plain Python 3 (stdlib only). starter_code defines function stubs; test_harness calls them and prints PASS/FAIL lines.
 - sql: SQLite dialect. setup_sql creates small tables + realistic data. The learner writes queries; describe the expected result clearly.
 - design/verbal: a scenario and an outline template in starter_code; the tutor will review the written answer.
-- Language: ${langHint()}. 2-3 progressive hints. A correct reference_solution.
+- Keep it small and beginner-friendly; instructions in short, simple steps.
+- Language: ${langHint()}. ${PLAIN} 2-3 progressive hints. A correct reference_solution.
 Return only the structured output.`;
   return ai.generate({ system: systemPrompt(), prompt, schema: PRACTICE_SCHEMA });
 }
@@ -267,7 +287,7 @@ function prepare(session) {
 // ---------- chat ----------
 async function ask(session, content, history, question) {
   const lessonSummary = content && content.lesson ? `Lesson already shown to the learner (headings): ${content.lesson.sections.map((s) => s.heading).join(' | ')}` : '';
-  const context = `${sessionBrief(session, null)}\n${lessonSummary}\n\nThe learner is asking questions during the session. Answer in Markdown (${langHint()}), concise but complete, with a small example if useful.`;
+  const context = `${sessionBrief(session, null)}\n${lessonSummary}\n\nThe learner is asking questions during the session. Answer in Markdown (${langHint()}), short and clear, with a tiny example if useful. ${PLAIN}`;
   const messages = [...(history || []).slice(-12), { role: 'user', content: question }];
   messages[0] = { ...messages[0], content: `${context}\n\nQUESTION:\n${messages[0].content}` };
   return ai.chat({ system: systemPrompt(), messages });
@@ -293,7 +313,7 @@ async function gradeQuiz(session, quiz, answers) {
     unanswered.forEach((x) => results.push({ id: x.id, score: 0, feedback_md: 'No answer given.' }));
     const graded = toAI.filter((x) => x.learner_answer.trim());
     if (graded.length) {
-      const prompt = `${sessionBrief(session, null)}\n\nGrade these open quiz answers strictly but fairly against the rubric (score 0..1, partial credit allowed). Feedback (${langHint()}): what was right, what was missing, the correct idea. Also list the learner's weak points (short phrases) and an overall feedback paragraph.\n\n${JSON.stringify(graded, null, 2)}`;
+      const prompt = `${sessionBrief(session, null)}\n\nGrade these open quiz answers against the rubric (score 0..1, partial credit allowed). Answers are meant to be 1-2 lines: a correct brief answer gets full marks; do not take marks off for missing detail that the rubric does not ask for. ${difficulty().grade} Feedback (${langHint()}, simple words, 1-2 sentences): right or not, and the correct idea. Also list the learner's weak points (short phrases) and an overall feedback paragraph.\n\n${JSON.stringify(graded, null, 2)}`;
       const g = await ai.generate({ system: systemPrompt(), prompt, schema: GRADE_SCHEMA });
       for (const x of graded) {
         const r = (g.results || []).find((y) => y.id === x.id) || { score: 0, feedback_md: 'Not graded.' };
@@ -315,7 +335,7 @@ async function gradeQuiz(session, quiz, answers) {
 }
 
 async function reviewPractice(session, practice, code, output) {
-  const prompt = `${sessionBrief(session, null)}\n\nReview the learner's practice attempt. Exercise:\n${practice.instructions_md}\n\nReference solution (do not just paste it unless they are completely stuck; guide them):\n${practice.reference_solution}\n\nLearner's answer/code:\n\`\`\`\n${code}\n\`\`\`\n${output ? `Run output:\n\`\`\`\n${output.slice(0, 4000)}\n\`\`\`` : ''}\n\nGive: verdict (correct / partially / incorrect), what is good, bugs or missing parts, trade-offs if relevant, and the next step. ${langHint()}, Markdown.`;
+  const prompt = `${sessionBrief(session, null)}\n\nReview the learner's practice attempt. Exercise:\n${practice.instructions_md}\n\nReference solution (do not just paste it unless they are completely stuck; guide them):\n${practice.reference_solution}\n\nLearner's answer/code:\n\`\`\`\n${code}\n\`\`\`\n${output ? `Run output:\n\`\`\`\n${output.slice(0, 4000)}\n\`\`\`` : ''}\n\nGive, briefly: verdict (correct / partially / incorrect), what is good, what is wrong or missing, and the next step. ${langHint()}, Markdown. ${PLAIN}`;
   return ai.chat({ system: systemPrompt(), messages: [{ role: 'user', content: prompt }] });
 }
 

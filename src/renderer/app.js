@@ -78,6 +78,14 @@ function dirBtn(scope) {
   return b;
 }
 
+// Typing areas: pick the direction from what is typed (dir="auto" follows only the first letter).
+function liveDir(ta) {
+  const set = () => { const d = TEXT_DIR === 'auto' ? Bidi.dirFor(ta.value) : TEXT_DIR; ta.setAttribute('dir', d || (LANG === 'ar' ? 'rtl' : 'ltr')); };
+  ta.addEventListener('input', set);
+  set();
+  return ta;
+}
+
 const inlineMd = (text) => { const s = h('span', { class: 'bidi' }); s.innerHTML = marked.parseInline(text || ''); return applyBidi(s); };
 marked.setOptions({ gfm: true, breaks: false });
 function md(text) {
@@ -313,12 +321,12 @@ async function renderLock() {
       md(L.hook_md),
       c.review ? h('div', { class: 'card' }, h('span', { class: 'pill warn' }, t('lock.review')), ' ', bt('span', {}, t('lock.alsoRecalled', { title: c.review.title }))) : null,
       ...L.sections.map((sec) => h('div', { class: 'section' }, bt('h2', {}, sec.heading), md(sec.body_md))),
-      L.examples.length ? h('h2', {}, t('lock.examples')) : null,
-      ...L.examples.map((ex) => h('div', { class: 'section' }, bt('h3', {}, ex.title), md(ex.body_md))),
+      (L.examples || []).length ? h('h2', {}, t('lock.examples')) : null,
+      ...(L.examples || []).map((ex) => h('div', { class: 'section' }, bt('h3', {}, ex.title), md(ex.body_md))),
       L.where_it_breaks_md ? [h('h2', {}, t('lock.breaks')), md(L.where_it_breaks_md)] : null,
-      L.interview_questions.length ? h('h2', {}, t('lock.interview')) : null,
-      ...L.interview_questions.map((q) => h('details', { class: 'qa' }, bt('summary', {}, q.q), md(q.model_answer_md))),
-      h('h2', {}, t('lock.takeaways')), applyBidi(h('ul', {}, L.key_takeaways.map((k) => h('li', {}, k)))),
+      (L.interview_questions || []).length ? h('h2', {}, t('lock.interview')) : null,
+      ...(L.interview_questions || []).map((q) => h('details', { class: 'qa' }, bt('summary', {}, q.q), md(q.model_answer_md))),
+      h('h2', {}, t('lock.takeaways')), applyBidi(h('ul', {}, (L.key_takeaways || []).map((k) => h('li', {}, k)))),
       h('div', { class: 'row', style: 'margin-top:24px' }, nextBtn()));
   }
 
@@ -331,6 +339,7 @@ async function renderLock() {
     if (!P) { holder.replaceChildren(h('p', { class: 'error' }, t('lock.practiceFailed')), nextBtn()); return; }
     if (practiceCode == null) practiceCode = P.starter_code || '';
     const ed = editor(practiceCode);
+    if (['design', 'verbal'].includes(P.kind)) liveDir(ed); // written answers, not code
     ed.addEventListener('input', () => { practiceCode = ed.value; saveDraft(); });
     const out = h('div', { class: 'output' }, practiceOut || t('lock.outputHere'));
     const review = h('div');
@@ -384,8 +393,11 @@ async function renderLock() {
           const label = q.type === 'tf' && LANG === 'ar' ? ({ True: 'صح', False: 'خطأ' }[opt] || opt) : opt;
           return applyBidi(h('label', { class: 'opt' }, radio, inlineMd(label), mark));
         }));
+        // All options of a question share the question's direction, so the radio buttons line up on one side.
+        const qd = TEXT_DIR === 'auto' ? Bidi.dirFor([q.prompt_md, ...(q.options || [])].join(' ')) : TEXT_DIR;
+        if (qd) input.querySelectorAll('label.opt').forEach((l) => l.setAttribute('dir', qd));
       } else {
-        input = q.type === 'code' ? editor(quizState.answers[q.id] || '', { minHeight: '140px' }) : h('textarea', { rows: 4, dir: 'auto', value: quizState.answers[q.id] || '', placeholder: t('lock.yourAnswer') });
+        input = q.type === 'code' ? editor(quizState.answers[q.id] || '', { minHeight: '80px' }) : liveDir(h('textarea', { rows: 2, value: quizState.answers[q.id] || '', placeholder: t('lock.yourAnswer') }));
         input.addEventListener('input', () => { quizState.answers[q.id] = input.value; saveDraft(); });
         if (R) input.disabled = true;
       }
@@ -440,7 +452,7 @@ function chatPanel(session, history) {
   const log = h('div', { class: 'chat' },
     h('div', { class: 'msg' }, who(false), md(t('chat.welcome', { title: session.title }))),
     history.map((m) => h('div', { class: `msg ${m.role === 'user' ? 'me' : ''}` }, who(m.role === 'user'), md(m.content))));
-  const input = h('textarea', { placeholder: t('chat.placeholder'), dir: 'auto' });
+  const input = liveDir(h('textarea', { placeholder: t('chat.placeholder') }));
   const send = h('button', { class: 'primary' }, t('chat.ask'));
   async function doAsk(text) {
     text = (text || '').trim();
@@ -576,7 +588,7 @@ function scheduleForm(settings, { wizard = false } = {}) {
   const windowStart = h('input', { type: 'time', value: sch.windowStart });
   const deadline = h('input', { type: 'time', value: sch.deadline });
   const reminder = num(sch.reminderMin, 0, 120);
-  const practiceDay = select(WEEK.map((i) => [i, dayName(i)]), sch.practiceDay);
+  const practiceDay = select([[-1, t('sch.noPractice')], ...WEEK.map((i) => [i, dayName(i)])], sch.practiceDay);
   // In the wizard the less common fields are shown by the caller inside an "Advanced" fold.
   const adv = [h('div', { class: 'row' }, field(t('sch.reminder'), reminder, 'reminder'), field(t('sch.practiceDay'), practiceDay, 'practiceDay'))];
   const el = h('div', { class: 'form' },
@@ -620,10 +632,16 @@ function sessionForm(settings) {
       h('strong', {}, t('ss.preset.' + k)), h('span', { class: 'muted small' }, t('ss.preset.' + k + '.d')))));
   }
   drawChips();
+  let difficulty = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
+  const diffSeg = h('div', { class: 'seg presets' });
+  const drawDiff = () => diffSeg.replaceChildren(...['easy', 'medium', 'hard'].map((k) => h('button', { type: 'button', class: difficulty === k ? 'active' : '', onclick: () => { difficulty = k; drawDiff(); } },
+    h('strong', {}, t('ss.diff.' + k)), h('span', { class: 'muted small' }, t('ss.diff.' + k + '.d')))));
+  drawDiff();
   [count, ...Object.values(types).map((x) => x.input)].forEach((x) => x.addEventListener('input', drawChips));
   const el = h('div', { class: 'form' },
     h('div', { class: 'row' }, field(t('ss.duration'), duration, 'duration')),
     h('div', { class: 'flabel', style: 'margin-top:8px' }, t('ss.quizStyle'), info('quizStyle')), chips,
+    h('div', { class: 'flabel', style: 'margin-top:8px' }, t('ss.difficulty'), info('difficulty')), diffSeg,
     fold(t('common.advanced'),
       h('h4', {}, t('ss.session')),
       h('div', { class: 'row' }, field(t('ss.lessonLength'), lessonLength, 'lessonLength')), practice.el,
@@ -636,7 +654,7 @@ function sessionForm(settings) {
     el,
     save: () => ll.saveSettings({
       session: { durationMin: Number(duration.value), lessonLength: lessonLength.value, includePractice: practice.input.checked },
-      quiz: { count: Number(count.value), passPercent: Number(pass.value), types: Object.fromEntries(Object.entries(types).map(([k, v]) => [k, v.input.checked])) },
+      quiz: { count: Number(count.value), passPercent: Number(pass.value), difficulty, types: Object.fromEntries(Object.entries(types).map(([k, v]) => [k, v.input.checked])) },
       timer: { extendStepMin: Number(extStep.value), maxExtensions: Number(maxExt.value), maxPauseMin: Number(maxPause.value), graceSec: Number(grace.value) },
     }),
   };
@@ -936,7 +954,7 @@ async function renderDashboard(tabArg) {
       bt('h2', { style: 'margin:4px 0' }, d.next ? d.next.title : t('dash.allDone')),
       d.next ? h('div', { class: 'row' }, h('span', { class: 'pill' }, `${d.next.id} · ${t('common.phaseN', { n: d.next.phase })}`), h('span', { class: 'pill' }, t('type.' + d.next.type)), d.sessions.find((s) => s.id === d.next.id && s.hasDraft) ? h('span', { class: 'pill ok' }, t('dash.savedWaiting')) : null) : null,
       h('p', { class: 'muted' }, line, ' · ', t('dash.limits', { d: st.session.durationMin, p: st.timer.maxPauseMin, e: st.timer.extendStepMin })),
-      btn);
+      h('div', { class: 'row' }, btn, !d.active && d.next ? h('button', { onclick: () => switchTab('roadmap') }, t('dash.pickTopic')) : null));
   }
 
   function home() {
@@ -960,6 +978,11 @@ async function renderDashboard(tabArg) {
     ];
   }
 
+  async function startSession(s) {
+    const ok = await confirmBox(t('dash.startTitle', { title: s.title }), d.today.open ? t('dash.startToday') : t('dash.startExtra'), t('dash.startOk'));
+    if (ok) ll.startSession(s.id);
+  }
+
   function roadmapTab() {
     const saveMsg = status();
     const useBtn = h('button', { class: 'primary' });
@@ -972,7 +995,11 @@ async function renderDashboard(tabArg) {
     return [
       h('div', { class: 'card' }, bt('h3', {}, d.curriculum.title),
         d.phases.map((p) => h('div', { style: 'margin:8px 0' }, h('div', { class: 'row' }, bt('span', {}, `${p.phase}. ${p.name}`), h('div', { class: 'spacer' }), h('span', { class: 'muted', dir: 'ltr' }, `${p.done}/${p.total}`)), h('div', { class: 'bar' }, h('i', { style: `width:${p.total ? Math.round((p.done / p.total) * 100) : 0}%` })))),
-        h('details', { class: 'qa' }, h('summary', {}, t('dash.allSessions')), h('table', { class: 'list' }, d.sessions.map((s) => h('tr', {}, h('td', {}, s.id), h('td', {}, s.phase), bt('td', {}, s.title), h('td', {}, t('type.' + s.type)), h('td', {}, s.done ? '✅' : s.incomplete ? t('dash.continue') : '')))))),
+        h('h4', {}, t('dash.allSessions')),
+        h('div', { class: 'session-list' }, h('table', { class: 'list' }, d.sessions.map((s) => h('tr', { class: d.next && d.next.id === s.id ? 'next' : '' },
+          h('td', { dir: 'ltr' }, s.id), bt('td', {}, s.title), h('td', {}, t('type.' + s.type)),
+          h('td', {}, s.done ? '✅' : d.next && d.next.id === s.id ? h('span', { class: 'pill ok' }, t('dash.nextPill')) : s.incomplete ? t('dash.continue') : ''),
+          h('td', {}, s.done || d.active ? '' : h('button', { onclick: () => startSession(s) }, t('dash.start')))))))),
       h('div', { class: 'card' }, h('h3', {}, t('dash.changeRoadmap')),
         h('p', { class: 'muted small' }, t('dash.progressKept')),
         panel.el),

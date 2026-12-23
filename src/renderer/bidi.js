@@ -2,16 +2,22 @@
 // dir="auto" uses the FIRST strong character, so "Interface هي عقد…" renders left-to-right and jumbles.
 // Instead, a block is right-to-left when Arabic letters are a meaningful share of its letters.
 (function (root) {
-  const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
-  const LAT = /[A-Za-z\u00C0-\u024F]/g;
-  const RTL_SHARE = 0.25;
+  const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const LAT = /[A-Za-z\u00C0-\u024F]/;
+  const RTL_SHARE = 0.2;
 
-  // 'rtl' | 'ltr' | null (no letters: inherit)
+  // 'rtl' | 'ltr' | null (no letters: inherit).
+  // Counts WORDS, not letters: English terms are long, so "Repository Pattern بيفصل الـ business logic" has more
+  // Latin letters than Arabic ones but is an Arabic sentence. Two Arabic words (or 20% of the words) make it RTL.
   function dirFor(text) {
-    const a = (String(text || '').match(AR) || []).length;
-    const l = (String(text || '').match(LAT) || []).length;
+    let a = 0;
+    let l = 0;
+    for (const w of String(text || '').split(/\s+/)) {
+      if (AR.test(w)) a++;
+      else if (LAT.test(w)) l++;
+    }
     if (!a && !l) return null;
-    return a / (a + l) >= RTL_SHARE ? 'rtl' : 'ltr';
+    return a >= 2 || a / (a + l) >= RTL_SHARE ? 'rtl' : 'ltr';
   }
 
   // Runs of Latin words/identifiers (with the punctuation that belongs inside them), for isolating inside RTL lines.
